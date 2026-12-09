@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.MJSharmiisArtLab" parent="android:Theme.Material.NoActionBar" />
+    <style name="Theme.MJSharmiisArtLab.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#5D0E1B</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_artlab_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.MJSharmiisArtLab</item>
+    </style>
+</resources>

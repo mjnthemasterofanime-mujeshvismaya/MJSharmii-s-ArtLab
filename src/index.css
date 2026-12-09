@@ -1,0 +1,436 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Bodoni Moda', Georgia, serif;
+    --font-brand: 'Manrope', 'Inter', system-ui, -apple-system, sans-serif;
+    --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Official Midnight Noir Luxury Gallery Palette */
+    --artlab-obsidian: #101114;
+    --artlab-navy: #172D50;
+    --artlab-crimson: #8D263B;
+    --artlab-silver: #D5D0CB;
+  }
+
+  html {
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    color: var(--artlab-silver);
+    background-color: var(--artlab-obsidian);
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--artlab-silver);
+    background-color: var(--artlab-obsidian);
+  }
+
+  h1, h2, .font-editorial {
+    font-family: var(--font-display);
+    font-feature-settings: "liga" 1, "kern" 1;
+    letter-spacing: -0.02em;
+  }
+
+  h3, h4, h5, h6, .font-brand {
+    font-family: var(--font-brand);
+    letter-spacing: -0.015em;
+  }
+
+  .font-quote {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0.005em;
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* --- Midnight Noir Architectural Surfaces & Museum Depth --- */
+.card-3d-porcelain {
+  background: linear-gradient(155deg, rgba(23, 45, 80, 0.36) 0%, #131823 56%, #101114 100%);
+  border: 1px solid rgba(213, 208, 203, 0.16);
+  box-shadow:
+    0 22px 42px -20px rgba(0, 0, 0, 0.78),
+    0 8px 18px -8px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(213, 208, 203, 0.16),
+    inset 0 -1px 0 rgba(23, 45, 80, 0.45);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms ease;
+}
+
+.card-3d-porcelain:hover {
+  transform: translateY(-4px);
+  border-color: rgba(141, 38, 59, 0.72);
+  box-shadow:
+    0 30px 52px -18px rgba(0, 0, 0, 0.88),
+    0 12px 24px -10px rgba(141, 38, 59, 0.24),
+    inset 0 1px 0 rgba(213, 208, 203, 0.24),
+    inset 0 -1px 0 rgba(141, 38, 59, 0.32);
+}
+
+.card-3d-obsidian {
+  background: linear-gradient(148deg, #172D50 0%, #121E36 52%, #101114 100%);
+  border: 1px solid rgba(213, 208, 203, 0.22);
+  box-shadow:
+    0 24px 44px -18px rgba(0, 0, 0, 0.82),
+    0 10px 20px -10px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(213, 208, 203, 0.22),
+    inset 0 -2px 0 rgba(16, 17, 20, 0.75);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms ease;
+}
+
+.card-3d-obsidian:hover {
+  transform: translateY(-4px);
+  border-color: rgba(141, 38, 59, 0.82);
+  box-shadow:
+    0 32px 54px -18px rgba(0, 0, 0, 0.9),
+    0 12px 24px -10px rgba(141, 38, 59, 0.28),
+    inset 0 1px 0 rgba(213, 208, 203, 0.28);
+}
+
+.panel-3d-recessed {
+  background: linear-gradient(160deg, rgba(23, 45, 80, 0.32) 0%, #12151E 58%, #101114 100%);
+  border: 1px solid rgba(213, 208, 203, 0.16);
+  box-shadow:
+    0 14px 30px -20px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(213, 208, 203, 0.12),
+    inset 0 -1px 0 rgba(16, 17, 20, 0.65);
+}
+
+.frame-3d-museum {
+  background: linear-gradient(145deg, #172D50 0%, #121A2A 56%, #101114 100%);
+  border: 1px solid rgba(213, 208, 203, 0.26);
+  box-shadow:
+    0 28px 56px -22px rgba(0, 0, 0, 0.86),
+    0 12px 24px -12px rgba(23, 45, 80, 0.4),
+    inset 0 1.5px 0 rgba(213, 208, 203, 0.25),
+    inset 0 -2px 0 rgba(16, 17, 20, 0.72);
+}
+
+.btn-3d-primary {
+  background: linear-gradient(180deg, #A23047 0%, #8D263B 54%, #6D1B2C 100%);
+  color: #D5D0CB;
+  border: 1px solid rgba(213, 208, 203, 0.28);
+  box-shadow:
+    0 10px 22px -10px rgba(141, 38, 59, 0.72),
+    0 4px 10px -4px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(213, 208, 203, 0.28);
+  transition: transform 200ms ease, box-shadow 200ms ease, filter 200ms ease, border-color 200ms ease;
+}
+
+.btn-3d-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  border-color: rgba(213, 208, 203, 0.45);
+  box-shadow:
+    0 14px 26px -10px rgba(141, 38, 59, 0.82),
+    0 6px 12px -4px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(213, 208, 203, 0.36);
+}
+
+.btn-3d-gold {
+  background: linear-gradient(145deg, #A4324A 0%, #8D263B 55%, #6B1A2B 100%);
+  color: #D5D0CB;
+  border: 1px solid rgba(213, 208, 203, 0.36);
+  box-shadow:
+    0 10px 22px -10px rgba(141, 38, 59, 0.74),
+    0 4px 10px -4px rgba(0, 0, 0, 0.56),
+    inset 0 1px 0 rgba(213, 208, 203, 0.32);
+  transition: transform 200ms ease, box-shadow 200ms ease, filter 200ms ease, border-color 200ms ease;
+}
+
+.btn-3d-gold:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  border-color: rgba(213, 208, 203, 0.55);
+}
+
+.btn-3d-secondary {
+  background: linear-gradient(180deg, #1D3863 0%, #172D50 56%, #11213D 100%);
+  color: #D5D0CB;
+  border: 1px solid rgba(213, 208, 203, 0.24);
+  box-shadow:
+    0 8px 18px -10px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(213, 208, 203, 0.18);
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.btn-3d-secondary:hover {
+  transform: translateY(-1px);
+  border-color: rgba(141, 38, 59, 0.75);
+  box-shadow:
+    0 12px 24px -10px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(213, 208, 203, 0.28);
+}
+
+/* Sculpted Midnight Noir Icon Medallions */
+.medallion-3d {
+  box-shadow:
+    0 10px 18px -8px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(213, 208, 203, 0.3),
+    inset 0 -2px 0 rgba(16, 17, 20, 0.55);
+}
+
+.medallion-gold {
+  background: linear-gradient(145deg, #A33148 0%, #8D263B 55%, #661929 100%);
+  color: #D5D0CB;
+}
+
+.medallion-sage {
+  background: linear-gradient(145deg, #1F3C6B 0%, #172D50 55%, #101E38 100%);
+  color: #D5D0CB;
+}
+
+.medallion-obsidian {
+  background: linear-gradient(145deg, #1A2438 0%, #101114 60%, #090A0C 100%);
+  color: #D5D0CB;
+}
+
+.medallion-bronze {
+  background: linear-gradient(145deg, #8D263B 0%, #4C1E2E 58%, #172D50 100%);
+  color: #D5D0CB;
+}
+
+.medallion-crimson {
+  background: linear-gradient(145deg, #A33148 0%, #8D263B 55%, #661929 100%);
+  color: #D5D0CB;
+}
+
+.medallion-slate {
+  background: linear-gradient(145deg, #1E3A66 0%, #172D50 55%, #101114 100%);
+  color: #D5D0CB;
+}
+
+.medallion-amber {
+  background: linear-gradient(145deg, #8D263B 0%, #172D50 100%);
+  color: #D5D0CB;
+}
+
+.medallion-plum {
+  background: linear-gradient(145deg, #172D50 0%, #8D263B 100%);
+  color: #D5D0CB;
+}
+
+.medallion-teal {
+  background: linear-gradient(145deg, #213E6D 0%, #172D50 58%, #101E38 100%);
+  color: #D5D0CB;
+}
+
+/* --- Animated Stacked 3D Aura Cards (Categories Page) --- */
+@keyframes auraFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate3d(10px, -8px, 0) scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes auraOrbCounter {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1.02);
+  }
+  50% {
+    transform: translate3d(-12px, 8px, 0) scale(1.08);
+  }
+}
+
+@keyframes cardStaggerReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.category-aura-wrap {
+  position: relative;
+  padding-bottom: 18px;
+  animation: cardStaggerReveal 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.category-aura-stack-1,
+.category-aura-stack-2 {
+  position: absolute;
+  border-radius: 26px;
+  pointer-events: none;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease;
+}
+
+.category-aura-stack-1 {
+  left: 16px;
+  right: 16px;
+  bottom: 9px;
+  height: 44px;
+  z-index: 1;
+  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.72);
+}
+
+.category-aura-stack-2 {
+  left: 32px;
+  right: 32px;
+  bottom: 1px;
+  height: 44px;
+  z-index: 0;
+  opacity: 0.9;
+  box-shadow: 0 16px 30px -12px rgba(0, 0, 0, 0.62);
+}
+
+.category-aura-card {
+  position: relative;
+  z-index: 2;
+  border-radius: 26px;
+  background: #101114;
+  border: 1px solid rgba(213, 208, 203, 0.16);
+  box-shadow:
+    0 24px 48px -18px rgba(0, 0, 0, 0.85),
+    0 8px 20px -10px rgba(23, 45, 80, 0.45),
+    inset 0 1px 0 rgba(213, 208, 203, 0.2);
+  overflow: hidden;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 300ms ease;
+}
+
+.category-aura-wrap:hover .category-aura-card {
+  transform: translateY(-7px) scale(1.012);
+  border-color: rgba(141, 38, 59, 0.65);
+  box-shadow:
+    0 34px 64px -18px rgba(0, 0, 0, 0.9),
+    0 12px 26px -10px rgba(141, 38, 59, 0.32),
+    inset 0 1px 0 rgba(213, 208, 203, 0.28);
+}
+
+.category-aura-wrap:hover .category-aura-stack-1 {
+  transform: translateY(2px) scale(0.99);
+}
+
+.category-aura-wrap:hover .category-aura-stack-2 {
+  transform: translateY(5px) scale(0.975);
+}
+
+.aura-orb-primary {
+  animation: auraFloat 9s ease-in-out infinite;
+}
+
+.aura-orb-secondary {
+  animation: auraOrbCounter 11s ease-in-out infinite;
+}
+
+.category-aura-pill {
+  background: rgba(23, 45, 80, 0.48);
+  border: 1px solid rgba(213, 208, 203, 0.18);
+  backdrop-filter: blur(8px);
+  color: rgba(213, 208, 203, 0.92);
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, transform 200ms ease;
+}
+
+.category-aura-pill:hover {
+  background: rgba(141, 38, 59, 0.72);
+  border-color: rgba(213, 208, 203, 0.55);
+  color: #D5D0CB;
+  transform: translateY(-1px);
+}
+
+/* --- Expanding Flex Accordion Strip Cards (Collections Page) --- */
+.collection-strip-card {
+  position: relative;
+  border-radius: 30px;
+  background: #101114;
+  border: 1px solid rgba(213, 208, 203, 0.16);
+  box-shadow:
+    0 22px 40px -14px rgba(0, 0, 0, 0.82),
+    0 8px 18px -8px rgba(23, 45, 80, 0.38),
+    inset 0 1px 0 rgba(213, 208, 203, 0.18);
+  overflow: hidden;
+  transition:
+    flex-grow 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    flex-basis 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    min-height 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 320ms ease,
+    box-shadow 420ms ease;
+}
+
+@media (min-width: 768px) {
+  .collection-strip-card[data-active='false'] {
+    flex: 0 0 82px;
+  }
+
+  .collection-strip-card[data-active='true'] {
+    flex: 1 1 0%;
+  }
+}
+
+.collection-strip-card:hover {
+  border-color: rgba(141, 38, 59, 0.65);
+}
+
+.collection-strip-card[data-active='false']:hover {
+  transform: translateY(-4px);
+}
+
+.collection-strip-card[data-active='true'] {
+  border-color: rgba(141, 38, 59, 0.72);
+  box-shadow:
+    0 28px 52px -16px rgba(0, 0, 0, 0.88),
+    0 10px 24px -8px rgba(141, 38, 59, 0.26),
+    inset 0 1px 0 rgba(213, 208, 203, 0.24);
+}
+
+.collection-strip-circle {
+  background: radial-gradient(circle at 30% 25%, #1F3C6B 0%, #172D50 65%, #101114 100%);
+  border: 1px solid rgba(213, 208, 203, 0.24);
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.65),
+    inset 0 1px 1.5px rgba(213, 208, 203, 0.22);
+  transition: background 360ms ease, border-color 360ms ease, transform 360ms ease;
+}
+
+.collection-strip-card[data-active='true'] .collection-strip-circle {
+  border-color: rgba(213, 208, 203, 0.55);
+  background: radial-gradient(circle at 30% 25%, #A63048 0%, #8D263B 65%, #5A1624 100%);
+}
+
+.collection-vertical-title {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.artwork-frame img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

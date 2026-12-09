@@ -1,0 +1,6 @@
+{
+  "name": "MJSharmii's ArtLab",
+  "description": "Where Imagination Becomes Art — Global creative product discovery platform showcasing original artwork and curated merchandise across partner marketplaces.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,336 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized ArtLab administrator account record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["super_admin", "editor"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Non-PII customer profile preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "preferredLanguage": { "type": "string", "enum": ["en", "ta", "hi", "ja", "ko"] },
+        "themePreference": { "type": "string", "enum": ["dark", "light"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "preferredLanguage", "themePreference", "createdAt", "updatedAt"]
+    },
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Isolated PII customer record (email, avatar, saved collections).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "savedCollectionIds": { "type": "array", "description": "Up to 50 saved collection IDs" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Product category with nested subcategory list.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "maxLength": 500 },
+        "image": { "type": "string", "maxLength": 600 },
+        "displayOrder": { "type": "number" },
+        "subcategories": { "type": "array", "description": "Up to 30 subcategory names" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "slug", "description", "displayOrder", "subcategories", "isActive", "createdAt", "updatedAt"]
+    },
+    "ArtCollection": {
+      "title": "ArtCollection",
+      "description": "Curated creative collection grouping related artwork and merchandise.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "maxLength": 800 },
+        "coverImage": { "type": "string", "maxLength": 600 },
+        "productCount": { "type": "number" },
+        "isFeatured": { "type": "boolean" },
+        "displayOrder": { "type": "number" },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "slug", "description", "coverImage", "productCount", "isFeatured", "displayOrder", "createdAt", "updatedAt"]
+    },
+    "Marketplace": {
+      "title": "Marketplace",
+      "description": "External print-on-demand or discovery marketplace configuration.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 100, "pattern": "^[a-z0-9\\-]+$" },
+        "logoUrl": { "type": "string", "maxLength": 600 },
+        "baseUrl": { "type": "string", "maxLength": 300 },
+        "marketplaceType": { "type": "string", "enum": ["storefront", "discovery"] },
+        "isEnabled": { "type": "boolean" },
+        "description": { "type": "string", "maxLength": 500 },
+        "regionalNotes": { "type": "string", "maxLength": 300 },
+        "displayOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "slug", "baseUrl", "marketplaceType", "isEnabled", "displayOrder", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Original artwork and curated merchandise showcase record (no downloads).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 140, "pattern": "^[a-z0-9\\-]+$" },
+        "shortDescription": { "type": "string", "minLength": 1, "maxLength": 280 },
+        "fullDescription": { "type": "string", "minLength": 1, "maxLength": 3000 },
+        "mainImage": { "type": "string", "maxLength": 600 },
+        "galleryImages": { "type": "array", "description": "Up to 10 gallery image URLs" },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryName": { "type": "string", "maxLength": 100 },
+        "subcategory": { "type": "string", "maxLength": 100 },
+        "artGenre": { "type": "string", "maxLength": 100 },
+        "artStyle": { "type": "string", "maxLength": 100 },
+        "colorPalette": { "type": "array", "description": "Up to 10 color names" },
+        "tags": { "type": "array", "description": "Up to 20 descriptive tags" },
+        "collectionId": { "type": "string", "maxLength": 128 },
+        "collectionName": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["draft", "published", "unavailable", "archived"] },
+        "availability": { "type": "string", "enum": ["available", "limited", "unavailable"] },
+        "isFeatured": { "type": "boolean" },
+        "isTrending": { "type": "boolean" },
+        "isNewArrival": { "type": "boolean" },
+        "viewCount": { "type": "number" },
+        "clickCount": { "type": "number" },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "title", "slug", "shortDescription", "fullDescription", "mainImage",
+        "galleryImages", "categoryId", "categoryName", "subcategory", "artGenre",
+        "artStyle", "colorPalette", "tags", "collectionId", "collectionName",
+        "status", "availability", "isFeatured", "isTrending", "isNewArrival",
+        "viewCount", "clickCount", "createdBy", "createdAt", "updatedAt"
+      ]
+    },
+    "ProductMarketplaceLink": {
+      "title": "ProductMarketplaceLink",
+      "description": "Verified external listing link for a specific product on a partner marketplace.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "marketplaceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "marketplaceName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "marketplaceType": { "type": "string", "enum": ["storefront", "discovery"] },
+        "productUrl": { "type": "string", "minLength": 10, "maxLength": 800, "pattern": "^https://.*" },
+        "externalProductId": { "type": "string", "maxLength": 120 },
+        "availability": { "type": "string", "enum": ["available", "unavailable", "regional"] },
+        "regionalAvailability": { "type": "string", "maxLength": 200 },
+        "displayPrice": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 10 },
+        "affiliateUrl": { "type": "string", "maxLength": 800 },
+        "isVisible": { "type": "boolean" },
+        "lastVerifiedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "productId", "marketplaceId", "marketplaceName", "marketplaceType",
+        "productUrl", "availability", "isVisible", "updatedAt"
+      ]
+    },
+    "FavouriteItem": {
+      "title": "FavouriteItem",
+      "description": "Customer saved favourite product reference.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productTitle": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "productSlug": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "mainImage": { "type": "string", "maxLength": 600 },
+        "categoryName": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "userId", "productTitle", "productSlug", "mainImage", "categoryName", "createdAt"]
+    },
+    "RecentlyViewedItem": {
+      "title": "RecentlyViewedItem",
+      "description": "Customer recently viewed product entry.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productTitle": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "productSlug": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "mainImage": { "type": "string", "maxLength": 600 },
+        "viewedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "userId", "productTitle", "productSlug", "mainImage", "viewedAt"]
+    },
+    "OutboundClick": {
+      "title": "OutboundClick",
+      "description": "Outbound marketplace redirection click telemetry (no purchase claim).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productTitle": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "marketplaceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "marketplaceName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "destinationUrl": { "type": "string", "minLength": 10, "maxLength": 800, "pattern": "^https://.*" },
+        "platform": { "type": "string", "enum": ["web", "android"] },
+        "clickedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "productId", "productTitle", "marketplaceId", "marketplaceName", "destinationUrl", "platform", "clickedAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Homepage hero, banners, announcements, About and FAQ editorial content.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "heroHeadline": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "heroSupportingText": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "heroPrimaryCta": { "type": "string", "maxLength": 60 },
+        "heroSecondaryCta": { "type": "string", "maxLength": 60 },
+        "heroImage": { "type": "string", "maxLength": 600 },
+        "announcementText": { "type": "string", "maxLength": 240 },
+        "announcementActive": { "type": "boolean" },
+        "aboutStory": { "type": "string", "maxLength": 4000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "heroHeadline", "heroSupportingText", "heroPrimaryCta", "heroSecondaryCta", "announcementActive", "updatedAt"]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Newsletter subscription email record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 5, "maxLength": 200 },
+        "language": { "type": "string", "enum": ["en", "ta", "hi", "ja", "ko"] },
+        "subscribedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "email", "language", "subscribedAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Customer inquiry message submitted through Contact ArtLab.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 200 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "status": { "type": "string", "enum": ["new", "reviewed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "email", "subject", "message", "status", "createdAt"]
+    },
+    "AdminActivityLog": {
+      "title": "AdminActivityLog",
+      "description": "Audit log of administrator catalogue and content actions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "adminUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "adminEmail": { "type": "string", "maxLength": 200 },
+        "action": { "type": "string", "maxLength": 80 },
+        "entityType": { "type": "string", "maxLength": 60 },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "adminUid", "adminEmail", "action", "entityType", "entityId", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized administrator registry."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Customer non-PII profile settings."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Isolated customer PII profile data."
+    },
+    "/users/{userId}/favourites/{productId}": {
+      "schema": { "$ref": "#/entities/FavouriteItem" },
+      "description": "Customer saved favourites."
+    },
+    "/users/{userId}/recently_viewed/{productId}": {
+      "schema": { "$ref": "#/entities/RecentlyViewedItem" },
+      "description": "Customer recently viewed items."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Product categories and nested subcategories."
+    },
+    "/collections/{collectionId}": {
+      "schema": { "$ref": "#/entities/ArtCollection" },
+      "description": "Curated creative collections."
+    },
+    "/marketplaces/{marketplaceId}": {
+      "schema": { "$ref": "#/entities/Marketplace" },
+      "description": "External marketplace configurations."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Product catalogue records."
+    },
+    "/products/{productId}/marketplace_links/{linkId}": {
+      "schema": { "$ref": "#/entities/ProductMarketplaceLink" },
+      "description": "Verified external marketplace listing links per product."
+    },
+    "/outbound_clicks/{clickId}": {
+      "schema": { "$ref": "#/entities/OutboundClick" },
+      "description": "Outbound marketplace redirection click tracking."
+    },
+    "/site_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Public homepage & editorial site settings."
+    },
+    "/newsletter_subscribers/{subscriberId}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
+      "description": "Newsletter subscription records."
+    },
+    "/contact_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Customer contact inquiries."
+    },
+    "/admin_activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminActivityLog" },
+      "description": "Admin activity audit log."
+    }
+  }
+}

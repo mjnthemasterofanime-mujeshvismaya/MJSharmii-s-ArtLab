@@ -1,0 +1,3 @@
+-keep class com.mjsharmii.artlab.data.model.** { *; }
+-keepattributes Signature
+-keepattributes *Annotation*
